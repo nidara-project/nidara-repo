@@ -158,7 +158,6 @@ if [ -n "${NIDARA_REF:-}" ]; then
         mapfile -t _names < <(cd "$ndir" && as_builder makepkg --packagelist | xargs -n1 basename)
         _want=()
         for _n in "${_names[@]}"; do
-            case "$_n" in nidara-hyalo-[0-9]*) [ "${NIDARA_HYALO_PUBLISH:-}" = yes ] || continue ;; esac
             _want+=("$_n")
         done
         _ok=1
@@ -196,13 +195,6 @@ if [ -n "${NIDARA_REF:-}" ] && [ "$reused" = 0 ]; then
     for pkgfile in "$ndir"/*.pkg.tar.*; do
         [ -e "$pkgfile" ] || continue
         case "$pkgfile" in *.sig) continue ;; esac
-        # Hyalo: built, not published, unless pins.env says so (see NIDARA_HYALO_PUBLISH there).
-        case "$(basename "$pkgfile")" in nidara-hyalo-[0-9]*)
-            if [ "${NIDARA_HYALO_PUBLISH:-}" != yes ]; then
-                echo "         ✗ $(basename "$pkgfile") — built, NOT published (NIDARA_HYALO_PUBLISH)"
-                continue
-            fi ;;
-        esac
         cp -f "$pkgfile" "$OUT/"
         _b="$(basename "$pkgfile")"
         [ -n "$src_sha" ] && echo "$src_sha" > "$OUT/${_b%.pkg.tar.*}.source"
