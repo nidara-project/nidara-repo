@@ -114,7 +114,7 @@ depends=(
   geoclue
   # The localized default folders (Documents, Downloads...) on first login:
   # this package's XDG autostart entry runs xdg-user-dirs-update, which the
-  # session starts through uwsm (config/hypr/hyprland.lua's `uwsm finalize`).
+  # session starts through uwsm (Hyalo's autostart runs `uwsm finalize`).
   # Today it arrives via nautilus → xdg-user-dirs-gtk. That chain is sturdier
   # (nautilus is core), but creating the user's folders is session policy, and
   # policy is declared, not inherited.
