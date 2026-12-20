@@ -63,9 +63,9 @@
 # pkgver is a plain counter on purpose — this package has no upstream, the same
 # way nidara-apps has none.
 pkgname=nidara-system
-pkgver=11
+pkgver=12
 pkgrel=1
-pkgdesc="Nidara — what the product changes about Arch itself (boot splash, system defaults, the AUR, printing)"
+pkgdesc="Nidara — what the product changes about Arch itself (boot splash, system defaults, printing)"
 arch=(any)
 url="https://github.com/nidara-project/nidara-repo"
 license=(GPL-3.0-only)
@@ -84,17 +84,6 @@ license=(GPL-3.0-only)
 # dependency at all.
 depends=(
   plymouth
-  # The AUR is AVAILABLE on a Nidara machine (decided 2026-09-13): nothing the
-  # product chooses to install comes from it — nidara-apps is official
-  # repositories only — but anyone who wants an AUR package types `yay -S` and
-  # it works, and anyone who does not never touches it. yay is built by this
-  # repo from a pinned AUR commit (YAY_AUR_REF in pins.env), not taken from the
-  # AUR at install time.
-  yay
-  # yay builds AUR packages with makepkg, and makepkg needs the compiler and
-  # fakeroot. Without base-devel the AUR is "enabled" and the first `yay -S`
-  # fails, which is worse than not offering it.
-  base-devel
   # The system-wide fastfetch look (the "Ni" logo); the config is below.
   fastfetch
   # Printing. Not the desktop's: nothing in nidara-desktop talks to CUPS — apps
